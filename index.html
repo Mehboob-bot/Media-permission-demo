@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>میڈیا رسائی کی اجازت</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background-color: #ffffff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            text-align: center;
+        }
+        h2 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+        p {
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+        .btn-container {
+            display: flex;
+            justify-content: space-around;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .btn-deny {
+            background-color: #28a745;
+            color: white;
+        }
+        .btn-allow {
+            background-color: #dc3545;
+            color: white;
+        }
+        #status {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>کیمرہ اور مائیکروفون کی درخواست</h2>
+    <p>
+        اس خصوصیت کو استعمال کرنے کے لیے ہمیں آپ کے کیمرے اور مائیکروفون تک رسائی کی ضرورت ہے۔ 
+        یہ رسائی صرف ویڈیو کال یا ریکارڈنگ کے لیے استعمال کی جائے گی۔
+    </p>
+    
+    <div class="btn-container">
+        <button class="btn-allow" onclick="requestPermissions()">Allow (اجازت دیں)</button>
+        <button class="btn-deny" onclick="denyPermissions()">Deny (انکار کریں)</button>
+    </div>
+
+    <div id="status"></div>
+</div>
+
+<script>
+    async function requestPermissions() {
+        const statusDiv = document.getElementById('status');
+        statusDiv.style.color = '#333';
+        statusDiv.innerText = 'براؤزر سے اجازت مانگی جا رہی ہے...';
+
+        try {
+            // Web API کے ذریعے کیمرہ اور مائیکروفون کی درخواست
+            const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+            
+            statusDiv.style.color = 'green';
+            statusDiv.innerText = 'کیمرہ اور مائیکروفون کی رسائی مل گئی ہے۔';
+            
+            // کام ختم ہونے پر سٹریم کو بند کرنا
+            // stream.getTracks().forEach(track => track.stop());
+        } catch (error) {
+            statusDiv.style.color = 'red';
+            statusDiv.innerText = 'اجازت رد کر دی گئی یا آلہ دستیاب نہیں ہے۔';
+            console.error('Error accessing media devices:', error);
+        }
+    }
+
+    function denyPermissions() {
+        const statusDiv = document.getElementById('status');
+        statusDiv.style.color = 'red';
+        statusDiv.innerText = 'آپ نے رسائی دینے سے انکار کر دیا ہے۔';
+    }
+</script>
+
+</body>
+</html>
